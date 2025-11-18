@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edu Canovaj - Recursos</title>
+  <style>
+    :root {
+      --bg: #f7f9ff;
+      --primary-grad-start: #b7d8ff;
+      /* pastel azul */
+      --primary-grad-end: #d7b3f0;
+      /* pastel morado */
+      --accent: #6b4aa8;
+      --text: #000;
+      --card: #ffffff;
+      --font-size: 16px;
+    }
+
+    [data-contrast="high"] {
+      --bg: #111;
+      --card: #111;
+      --text: #fff;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      font-family: Inter, system-ui, Arial, sans-serif;
+      color: var(--text);
+      font-size: var(--font-size)
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 12px 20px;
+      background: linear-gradient(90deg, var(--primary-grad-start), var(--primary-grad-end));
+      border-bottom: 4px solid rgba(107, 74, 168, 0.12);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .logo img {
+      height: 64px;
+      width: auto;
+      border-radius: 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12)
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .btn {
+      background: transparent;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text)
+    }
+
+    .dropdown {
+      position: relative
+    }
+
+    .dropdown .menu {
+      position: absolute;
+      right: 0;
+      top: 44px;
+      background: var(--card);
+      min-width: 260px;
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      display: none;
+      z-index: 40
+    }
+
+    .dropdown.open .menu {
+      display: block
+    }
+
+    .menu button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px;
+      border-radius: 6px;
+      background: transparent;
+      border: none;
+      cursor: pointer
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 18px auto;
+      padding: 0 16px
+    }
+
+    .banner {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+    }
+
+    .banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      max-height: 360px
+    }
+
+    main {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start
+    }
+
+    .content {
+      flex: 1;
+      background: var(--card);
+      padding: 18px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04)
+    }
+
+    h1.title {
+      font-size: 28px;
+      margin: 6px 0 12px
+    }
+
+    p {
+      line-height: 1.5;
+      color: var(--text)
+    }
+
+    .section {
+      display: none;
+      margin-top: 12px
+    }
+
+    .section.active {
+      display: block
+    }
+
+    .link {
+      display: block;
+      color: var(--accent);
+      text-decoration: underline;
+      margin-top: 6px
+    }
+
+    .sidebar {
+      width: 72px;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      position: sticky;
+      top: 18px;
+      height: fit-content;
+    }
+
+    .side-btn {
+      background: var(--card);
+      border: none;
+      padding: 8px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      width: 100%
+    }
+
+    .side-btn small {
+      display: block;
+      font-size: 11px;
+      text-align: center
+    }
+
+    footer {
+      margin: 28px 0;
+      text-align: center;
+      color: #333;
+      font-size: 14px
+    }
+
+    @media(max-width:900px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      nav {
+        width: 100%;
+        overflow: auto
+      }
+
+      .sidebar {
+        display: none
+      }
+
+      .logo img {
+        height: 56px
+      }
+
+      main {
+        flex-direction: column
+      }
+    }
+
+    pre {
+      white-space: pre-wrap;
+      background: transparent;
+      padding: 0;
+      border-left: 4px solid rgba(107, 74, 168, 0.12);
+      padding-left: 12px
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--primary-grad-start), var(--primary-grad-end));
+      border: none;
+      color: #000;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700
+    }
+
+    .small-muted {
+      font-size: 13px;
+      color: #444;
+      margin-top: 8px
+    }
+
+    .links-list {
+      margin-top: 8px
+    }
+
+    .box {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.85));
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.03)
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo" aria-label="logo y título">
+      <img src="logo.png" alt="Logo Edu Canovaj" id="logo-img">
+      <div>
+        <div style="font-weight:800;font-size:20px">Edu Canovaj</div>
+        <div style="font-size:12px;opacity:.9">Tejiendo futuros — Recursos de Ciencias Sociales</div>
+      </div>
+    </div>
+
+    <nav aria-label="navegación principal">
+      <button class="btn" id="btn-home">Inicio</button>
+
+      <div class="dropdown" id="dd-quienes">
+        <button class="btn" id="btn-quienes">¿Quienes somos? ▾</button>
+        <div class="menu" role="menu" aria-hidden="true">
+          <button data-target="sobre-nosotras" class="menu-item">Sobre nosotras</button>
+          <button data-target="objetivos" class="menu-item">Objetivos</button>
+        </div>
+      </div>
+
+      <div class="dropdown" id="dd-recursos">
+        <button class="btn" id="btn-recursos">Recursos Educativos ▾</button>
+        <div class="menu" role="menu" aria-hidden="true">
+          <button data-target="bipartidista" class="menu-item">Violencia Bipartidista: Diapositivas y Podcast</button>
+          <button data-target="quintin" class="menu-item">Movimiento armado Quintín Lame: Museo</button>
+        </div>
+      </div>
+
+      <button class="btn" id="btn-clase">Clase</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="banner">
+      <img src="Baner.png" alt="Banner Edu Canovaj">
+    </div>
+
+    <main>
+      <div class="content" id="main-content">
+        <section id="welcome" class="section active">
+          <h1 class="title">Bienvenidxs</h1>
+          <p><strong>A este espacio donde podrán interactuar con contenido y material de las ciencias sociales.</strong>
+          </p>
+          <p>El propósito de esta página web es agrupar una serie de conocimientos y aportes pedagógicos. Aquí
+            encontrarás material realizado por maestros en formación relacionado a las ciencias sociales, como: textos,
+            podcast, estrategias de las TICS, entre otros contenidos.</p>
+        </section>
+
+        <section id="sobre-nosotras" class="section" aria-hidden="true">
+          <h2>Sobre nosotras</h2>
+          <p>Somos Leidy Canizales, Nora Echavarria, Juana Gómez y Valeria Rios, estudiantes de la Institución
+            Universitaria Colegio Mayor de Antioquia. Actualmente nos encontramos cursando el quinto semestre de la
+            Licenciatura en Ciencias Sociales. Nos caracterizamos por nuestro compromiso con la enseñanza de las
+            ciencias sociales desde una mirada crítica y reflexiva.</p>
+        </section>
+
+        <section id="objetivos" class="section" aria-hidden="true">
+          <h2>Objetivo General</h2>
+          <p>Promover la democratización del conocimiento mediante información accesible del conflicto armado en
+            Colombia, con el fin de fortalecer la comprensión histórica, contribuyendo a la formación de una ciudadanía
+            crítica y comprometida con la construcción de paz.</p>
+
+          <h3>Objetivos Específicos</h3>
+          <p>*Facilitar el acceso a recursos digitales interactivos, como líneas de tiempo, mapas dinámicos, infografías
+            y archivos multimedia, que propician el análisis de la información histórica sobre el conflicto armado,
+            promoviendo habilidades de interpretación y relación temporal.<br><br>* Ofrecer actividades pedagógicas
+            mediadas por el uso de las TIC, que permita a los estudiantes desarrollar habilidades relacionadas con el
+            pensamiento histórico, como la formulación de preguntas, la clasificación de fuentes y la construcción de
+            argumentos sobre los hechos del conflicto armado en Colombia.</p>
+        </section>
+
+        <section id="bipartidista" class="section" aria-hidden="true">
+          <h2>Violencia Bipartidista: Diapositivas y Podcast</h2>
+          <div class="box">
+            <div class="small-muted">Diapositivas (Canva)</div>
+            <a class="link"
+              href="https://www.canva.com/design/DAG4xvi6OA0/dGWxdm2vjblmNtrLQZY6fw/view?utm_content=DAG4xvi6OA0&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hd90533d34a"
+              target="_blank" rel="noopener">Ver diseño en Canva</a>
+
+            <div class="small-muted" style="margin-top:12px">Evaluación</div>
+            <a class="link" href="https://view.genially.com/presentations" target="_blank" rel="noopener">Presentación
+              sobre el Bipartidismo | Genially</a>
+
+            <div class="small-muted" style="margin-top:12px">Podcast</div>
+            <a class="link" href="https://open.spotify.com/episode/1Kw859FWo9CkZGQIXtWqEX?si=Y7M2CsH5THO-2H46fb4Wuw"
+              target="_blank" rel="noopener">Escuchar en Spotify</a>
+          </div>
+        </section>
+
+        <section id="quintin" class="section" aria-hidden="true">
+          <h2>Movimiento armado Quintín Lame</h2>
+          <p>Visita el museo y presentación:</p>
+          <a class="link"
+            href="https://app.emaze.com/@ALFCIWWZQ/el-5-de-enero-de-1985-una-columna-de-ochenta-combatientes#/3"
+            target="_blank" rel="noopener">Ir al recurso</a>
+        </section>
+
+        <section id="clase-section" class="section" aria-hidden="true">
+          <h2>Violencia Bipartidista en Colombia</h2>
+          <div class="box">
+            <p><strong>Dirigido a:</strong> niños entre 9 y 10 años, que cursan el grado quinto</p>
+
+            <h3>Ámbitos conceptuales</h3>
+            <p>Generan cambios significativos, al incorporarse con lo pedagógico, didáctico, que permite que lxs
+              estudiantes alcancen las habilidades esperadas, contribuyendo a la formación de ciudadanos críticos y
+              consientes de sus realidades, en nuestro caso, trabajaremos con la parte histórica como lo hemos
+              mencionado anteriormente, sin perder de vista lo geográfico, político, cultural y económico, favoreciendo
+              la compresión de los temas, logrando conectarlos con la cotidianidad en la que se encuentran.</p>
+
+            <h3>Introducción: ¿Por qué es importante el tema de la violencia Bipartidista?</h3>
+            <p>Es importante aprender sobre la violencia bipartidista porque fue una época en la que los colombianos se
+              peleaban por pensar diferente. Muchas familias tuvieron que dejar sus casas y vivir momentos difíciles.
+              Conocer este tema ayuda a los niños a entender que pelear por ideas no trae nada bueno, que el respeto es
+              fundamental y que la paz se construye entre todos.</p>
+
+            <h3>Objetivo general</h3>
+            <p>Reconocer las causas y consecuencias que tuvo en Colombia el periodo de la Violencia</p>
+
+            <h3>Objetivos específicos</h3>
+            <ol>
+              <li>Explicar los antecedentes históricos y políticos del bipartidismo liberal y conservador, en Colombia,
+                con el objetivo que los estudiantes comprendan cómo las tensiones ideológicas, disputas por el poder y
+                la transformaciones sociales del siglo XX sentaron las bases del conflicto armado que se vive hoy en
+                Colombia.</li>
+              <li>Analizar los principales hechos asociados a la confrontación entre los partidos liberales y
+                conservadores, podrán dramatizar en lo que se narra una línea del tiempo con los hechos más relevantes y
+                escuchar el podcast “la casa de los colores” , con la inserción de los estudiantes como protagonistas de
+                la clase se busca incentivar al desarrollo de la empatía histórica.</li>
+              <li>Promover la reflexión crítica sobre la sociedad colombiana y transformación del conflicto armado desde
+                sus orígenes bipartidista y relaciones con la actualidad, con el objetivo que los estudiantes reconozcan
+                la importancia de construir memoria y paz.</li>
+            </ol>
+
+            <h3>Referentes curriculares</h3>
+            <p><strong>Competencias generales:</strong> Interpretativa, argumentativa y propositiva</p>
+            <pre>
+Saber:
+- Saber que la violencia bipartidista fue un enfrentamiento entre liberales y conservadores.
+- Entender que este conflicto causó miedo, desplazamientos y muchas peleas en los pueblos.
+- Reconocer que hoy podemos aprender de ese pasado para no repetirlo.
+- Aprender palabras sencillas como “partido político”, “conflicto” y “paz”.
+
+Saber hacer:
+- Leer historias o ver imágenes de la época y comentarlas en clase.
+- Comparar cómo vivía una familia antes y después de un conflicto.
+- Ubicar en un mapa las zonas donde hubo más enfrentamientos.
+- Hacer una pequeña línea de tiempo con los eventos más importantes.
+- Expresar sus ideas con respeto, sin pelear por pensar distinto.
+
+Saber ser:
+- Respetar a quienes piensan diferente.
+- Tener empatía con las personas que han vivido violencia o desplazamiento.
+- Promover el diálogo en lugar de la pelea.
+- Valorar la paz, la amistad y la convivencia en el colegio y la familia.
+- Entender que todos somos importantes sin importar nuestras ideas.
+            </pre>
+
+            <div style="margin-top:12px;text-align:center">
+              <button class="btn-primary" id="start-class">Iniciar clase</button>
+            </div>
+
+            <div id="class-steps" style="display:none;margin-top:16px">
+              <div id="step-1" class="class-step">
+                <p>Cada estudiante abrirá en su dispositivo móvil Padlet, donde responderá: ¿Que recuerdas acerca del
+                  partido Conservador? ¿Qué recuerdas acerca del partido Liberal? ¿Por qué creen que estos partidos se
+                  pelearon?</p>
+                <a class="link"
+                  href="https://padlet.com/vrios0354/conocimientos-previos-periodo-de-la-violencia-51y4flvdh32nld8p"
+                  target="_blank" rel="noopener">Abrir Padlet: conocimientos previos</a>
+                <div style="margin-top:10px"><button class="btn-primary" data-next="2">Siguiente</button></div>
+              </div>
+
+              <div id="step-2" class="class-step" style="display:none">
+                <p>• Después de leer atentamente las diapositivas “Violencia y bipartidismo en Colombia” (Carvajal
+                  Loaiza, 2021), cada estudiante elegirá un bando (Liberal y conservador) y hará una pequeña
+                  interpretación de lo leído.</p>
+                <a class="link"
+                  href="https://view.genially.com/60142562dbb4550d0cc21d6d/horizontal-infographic-timeline-linea-de-tiempo-bipartidismo-en-colombia"
+                  target="_blank" rel="noopener">Linea de tiempo - Genially</a>
+                <p style="margin-top:8px">• Luego, se escuchará el podcast/ cuento: “La casa de los colores” y se
+                  realizará un dibujo de un personaje.</p>
+                <a class="link" href="https://open.spotify.com/episode/1Kw859FWo9CkZGQIXtWqEX?si=Y7M2CsH5THO-2H46fb4Wuw"
+                  target="_blank" rel="noopener">Escuchar podcast</a>
+                <div style="margin-top:10px"><button class="btn-primary" data-next="3">Siguiente</button></div>
+              </div>
+
+              <div id="step-3" class="class-step" style="display:none">
+                <p>Terminada la actividad y la pequeña obra de teatro, realiza una breve reflexión sobre la
+                  dramatización, desde lo que comprendieron de la línea del tiempo del bipartidismo.</p>
+                <a class="link"
+                  href="https://miro.com/welcomeonboard/VDBvRm4rN1dPS3FmM2p4OTN6RjQrRXNwTUExd1FpbHBwSTd0eWtJa1JpTFJQSllqYVVobEJoc0dzZTRtUkYrRkZkYmdTN2FNRWp5Rm5DY2lXQUpVQ0RRQVNLT1N4UzhRV0RpUXRDTlpCZXRPelZsbFNIUXVIYi82WStiZ2FnZFZnbHpza3F6REdEcmNpNEFOMmJXWXBBPT0hdjE=?share_link_id=707699190619"
+                  target="_blank" rel="noopener">Acceder espacio de reflexión</a>
+                <div style="margin-top:10px"><button class="btn-primary" data-next="4">Siguiente</button></div>
+              </div>
+
+              <div id="step-4" class="class-step" style="display:none">
+                <h4>¡Gracias por participar!</h4>
+                <p><strong>Referencias conceptuales:</strong></p>
+                <ul class="links-list">
+                  <li>Carvajal Loaiza, M. (29 de Enero de 2021). Genially. Violencia y bipartidismo en Colombia.</li>
+                  <li>Moreno Montoya, Ó. A., García, L., & Clavijo, J. (2010). Nacimiento del bipartidismo colombiano.
+                  </li>
+                  <li>Echezuría, C. (2019). El Origen del Bipartidismo en Colombia.</li>
+                  <li>Caballero, A. (2017). Historia de Colombia y sus oligarquías (1498-2017).</li>
+                </ul>
+                <div style="margin-top:10px"><button class="btn-primary" id="end-class">Finalizar</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <aside class="sidebar" aria-label="controles de accesibilidad">
+        <button class="side-btn" id="toggle-contrast" title="Contraste"><small>Contraste</small></button>
+        <button class="side-btn" id="decrease-font" title="Reducir letra"><small>A-</small></button>
+        <button class="side-btn" id="increase-font" title="Aumentar letra"><small>A+</small></button>
+        <button class="side-btn" id="tts-btn" title="Texto a voz"><small>Escuchar</small></button>
+      </aside>
+    </main>
+
+    <footer>
+      <small>© Edu Canovaj — Material educativo de estudiantes. Colores: morado y azul pastel.</small>
+    </footer>
+  </div>
+
+  <script>
+    // Basic navigation
+    function showSection(id) {
+      if (!id) id = 'welcome';
+      document.querySelectorAll('.section').forEach(s => {
+        if (s.id === id) { s.classList.add('active'); s.setAttribute('aria-hidden', 'false'); }
+        else { s.classList.remove('active'); s.setAttribute('aria-hidden', 'true'); }
+      });
+      document.getElementById('main-content').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('btn-home').addEventListener('click', () => showSection('welcome'));
+
+    // Dropdown toggles
+    document.querySelectorAll('.dropdown').forEach(dd => {
+      const btn = dd.querySelector('.btn');
+      btn.addEventListener('click', () => {
+        dd.classList.toggle('open');
+        // close others
+        document.querySelectorAll('.dropdown').forEach(other => { if (other !== dd) other.classList.remove('open'); });
+      });
+    });
+
+    // Menu items
+    document.querySelectorAll('.menu .menu-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.target;
+        showSection(target);
+        // close parent dropdown
+        btn.closest('.dropdown')?.classList.remove('open');
+      });
+    });
+
+    // Clase button opens class section
+    document.getElementById('btn-clase').addEventListener('click', () => showSection('clase-section'));
+
+    // Accessibility controls
+    const root = document.documentElement;
+    document.getElementById('toggle-contrast').addEventListener('click', () => {
+      if (root.getAttribute('data-contrast') === 'high') root.removeAttribute('data-contrast');
+      else root.setAttribute('data-contrast', 'high');
+    });
+
+    const increase = document.getElementById('increase-font');
+    const decrease = document.getElementById('decrease-font');
+    increase.addEventListener('click', () => adjustFont(1));
+    decrease.addEventListener('click', () => adjustFont(-1));
+    function adjustFont(delta) {
+      const style = getComputedStyle(root);
+      let size = parseFloat(style.getPropertyValue('--font-size')) || 16;
+      size = Math.max(12, Math.min(24, size + delta));
+      root.style.setProperty('--font-size', size + 'px');
+    }
+
+    // Text-to-speech for visible section
+    document.getElementById('tts-btn').addEventListener('click', () => {
+      const visible = document.querySelector('.section.active');
+      if (!visible) return;
+      speakText(visible.innerText);
+    });
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) { alert('Tu navegador no soporta texto a voz.'); return; }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 0.95; utter.pitch = 1; utter.lang = 'es-ES';
+      const voices = window.speechSynthesis.getVoices();
+      if (voices && voices.length) {
+        const v = voices.find(voice => /es|spanish/i.test(voice.lang) || /es/i.test(voice.name));
+        if (v) utter.voice = v;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Class steps flow
+    document.getElementById('start-class').addEventListener('click', () => {
+      const steps = document.getElementById('class-steps');
+      steps.style.display = 'block';
+      showClassStep(1);
+      steps.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('#class-steps button[data-next]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nxt = parseInt(btn.dataset.next, 10);
+        showClassStep(nxt);
+      });
+    });
+
+    function showClassStep(n) {
+      document.querySelectorAll('.class-step').forEach(s => s.style.display = 'none');
+      const step = document.getElementById('step-' + n);
+      if (step) step.style.display = 'block';
+    }
+
+    document.getElementById('end-class').addEventListener('click', () => {
+      alert('Clase finalizada. ¡Gracias por participar!');
+      showSection('welcome');
+      document.getElementById('class-steps').style.display = 'none';
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function (e) {
+      const isDropdown = e.target.closest('.dropdown');
+      if (!isDropdown) {
+        document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('open'));
+      }
+    });
+
+    // Keyboard: close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('open'));
+        showSection('welcome');
+      }
+    });
+
+    // Start on welcome
+    showSection('welcome');
+  </script>
+</body>
+
+</html>
